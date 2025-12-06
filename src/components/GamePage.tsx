@@ -1,10 +1,13 @@
 import {Component} from 'react';
 import type {Card as CardType} from "../types";
 import {type Result as ResultType, results} from '../constants.ts';
-import Card from "./Card.tsx";
+//import Card from "./Card.tsx";
 import PointCounter from "./PointCounter.tsx";
 import getDeck72, {splitDeckRandomly} from "../utils/utils";
 import ResultsPage from "./ResultsPage.tsx";
+import CardPic from "./CardPic.tsx";
+import CardBar from "./CardBar.tsx";
+import CardTrash from "./CardTrash.tsx";
 
 type GamePageProps = {
     playerName: string;
@@ -14,14 +17,18 @@ type GamePageState = {
     activeCardPlayer2: CardType;
     player1Points: number;
     player2Points: number;
-    result: ResultType | undefined;
+    result: ResultType;
 }
 
 class GamePage extends Component<GamePageProps, GamePageState> {
 
     playersCards: [CardType[], CardType[]];
+    trashCards: [CardType[], CardType[]];
+    trashCardsForShowing: [CardType[], CardType[]];
     turnCounter: number;
     player2Name = "Machine";
+    accumulator: number = 0;
+    accumulatorCards: CardType[];
 
     constructor(props: GamePageProps) {
         super(props);
@@ -34,6 +41,9 @@ class GamePage extends Component<GamePageProps, GamePageState> {
             player2Points: 0,
             result: undefined,
         };
+        this.trashCards = [[], []];
+        this.trashCardsForShowing = [[], []];
+        this.accumulatorCards = [];
     }
 
     clearResult = () => {
@@ -44,16 +54,25 @@ class GamePage extends Component<GamePageProps, GamePageState> {
         });
         this.turnCounter = 0;
         this.playersCards = splitDeckRandomly(getDeck72());
+        this.trashCards[0].length=0;
+        this.trashCards[1].length=0;
+        this.trashCardsForShowing[0].length=0;
+        this.trashCardsForShowing[1].length=0;
     }
 
     nextTurn = () => {
+
+        this.trashCardsForShowing[0] = [...this.trashCards[0]];
+        this.trashCardsForShowing[1] = [...this.trashCards[1]];
+
+        //If end of desk
         if(this.turnCounter === this.playersCards[0].length) {
             //Clear the cards
             this.setState({
                 activeCardPlayer1: {level: 0, name: ""},
                 activeCardPlayer2: {level: 0, name: ""},
             });
-
+            //Set result
             if(this.state.player1Points == this.state.player2Points) {
                 this.setState({result:results[2]});
                 return;
@@ -62,18 +81,53 @@ class GamePage extends Component<GamePageProps, GamePageState> {
             } else {
                 this.setState({result: results[1]})
             }
-
             return;
         }
 
+        if(this.playersCards[0][this.turnCounter].level === this.playersCards[1][this.turnCounter].level) {
+            this.accumulator = 1;
+            this.accumulatorCards.push(this.playersCards[0][this.turnCounter]);
+            this.accumulatorCards.push(this.playersCards[1][this.turnCounter]);
+        }
+
         if(this.playersCards[0][this.turnCounter].level > this.playersCards[1][this.turnCounter].level) {
-            this.setState({player1Points: this.state.player1Points+2})
+            this.setState({player1Points: this.state.player1Points + 1 + this.accumulator });
+            this.accumulator = 0;
+
+            this.trashCards[0].push(this.playersCards[0][this.turnCounter]);
+            this.trashCards[0].push(this.playersCards[1][this.turnCounter]);
+
+            for(let i=0; i < this.accumulatorCards.length; i++) {
+                this.trashCards[0].push(this.accumulatorCards[i]);
+            }
+            this.accumulatorCards.length=0;
+
+            // if (this.trashCards[0].length > 2) {
+            //     this.trashCardsForShowing[0] = this.trashCards[0].slice(0,-2);
+            // }
+
         }
 
         if(this.playersCards[0][this.turnCounter].level < this.playersCards[1][this.turnCounter].level) {
-            this.setState({player2Points: this.state.player2Points+2})
-        }
+            this.setState({player2Points: this.state.player2Points + 1 + this.accumulator});
+            this.accumulator = 0;
 
+
+            //Кладу карты массив взяток
+            this.trashCards[1].push(this.playersCards[0][this.turnCounter]);
+            this.trashCards[1].push(this.playersCards[1][this.turnCounter]);
+
+            for(let i=0; i < this.accumulatorCards.length; i++) {
+                this.trashCards[1].push(this.accumulatorCards[i]);
+            }
+
+            this.accumulatorCards.length=0;
+            //
+            // if (this.trashCards[1].length > 2) {
+            //     this.trashCardsForShowing[1] = this.trashCards[1].slice(0,-2);
+            // }
+        }
+        //Put new cards
         if (this.playersCards[0].length > 0 && this.playersCards[1].length > 0) {
             this.setState({
                 activeCardPlayer1: this.playersCards[0][this.turnCounter],
@@ -85,26 +139,45 @@ class GamePage extends Component<GamePageProps, GamePageState> {
 
     renderGamePage() {
         return (
-            <div className="fullscreen-container">
-                <div className="game-area">
-                    <PointCounter
-                        name ={this.props.playerName}
-                        points = {this.state.player1Points}/>
-                    <div className="card-area">
-                        <div className="cards-row">
-                            <Card name={this.state.activeCardPlayer1.name} />
-                            <Card name={this.state.activeCardPlayer2.name} />
-                        </div>
-                        <button className="action-button" onClick={this.nextTurn}>
-                            Next turn
-                        </button>
-                    </div>
-                    <PointCounter
-                        name = {this.player2Name}
-                        points = {this.state.player2Points}/>
-                </div>
-
-            </div>
+             <div className="vertical-container">
+                 <div className="top-section">
+                     <CardBar num = {this.playersCards[0].length-this.turnCounter}
+                              side = {false}
+                     ></CardBar>
+                 </div>
+                 <div className="middle-section">
+                     <div className="trash-section">
+                         <CardTrash cards={this.trashCardsForShowing[0]} />
+                     </div>
+                     <div className="game-area">
+                         <PointCounter
+                             name={this.props.playerName}
+                             points={this.state.player1Points}/>
+                         <div className="card-area">
+                             <div className="cards-row">
+                                 <CardPic name={this.state.activeCardPlayer1.name}/>
+                                 <CardPic name={this.state.activeCardPlayer2.name}/>
+                             </div>
+                             <button className="action-button" onClick={this.nextTurn}>
+                                 Next turn
+                             </button>
+                         </div>
+                         <PointCounter
+                             name={this.player2Name}
+                             points={this.state.player2Points}/>
+                     </div>
+                     <div className="trash-section">
+                         <div className="trash-section">
+                             <CardTrash cards={this.trashCardsForShowing[1]} />
+                         </div>
+                     </div>
+                 </div>
+                 <div className="bottom-section">
+                     <CardBar num = {this.playersCards[0].length-this.turnCounter}
+                              side = {true}
+                     ></CardBar>
+                 </div>
+             </div>
         );
     }
 
@@ -132,35 +205,3 @@ class GamePage extends Component<GamePageProps, GamePageState> {
 }
 
 export default GamePage;
-
-// getDeck72(): CardType[] {
-//     const suits = ["♠", "♥", "♦", "♣"];
-//     const values = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
-//
-//     const deck: CardType[] = [];
-//
-//     for (const suit of suits) {
-//         let level = 0;
-//         for (const value of values) {
-//             deck.push({
-//                 level: level,
-//                 name: `${suit} ${value}`,
-//             });
-//             level++;
-//         }
-//     }
-//     return deck;
-// }
-//
-// splitDeckRandomly(desk: CardType[]): [CardType[], CardType[]] {
-//     const shuffled = [...desk]; // копируем массив
-//     for (let i = shuffled.length - 1; i > 0; i--) {
-//         const j = Math.floor(Math.random() * (i + 1));
-//         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-//     }
-//     const mid = Math.ceil(shuffled.length / 2);
-//     const firstHalf = shuffled.slice(0, mid);
-//     const secondHalf = shuffled.slice(mid);
-//
-//     return [firstHalf, secondHalf];
-// }

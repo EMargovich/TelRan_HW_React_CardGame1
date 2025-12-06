@@ -32,3 +32,24 @@ export const splitDeckRandomly = (desk: CardType[]): [CardType[], CardType[]] =>
 
     return [firstHalf, secondHalf];
 }
+
+export const getCardPositions = (): Record<string, string> => {
+    const suits = ["♥","♦", "♣", "♠" ];
+    const values = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+    const cardWidth = 99;  // px
+    const cardHeight = 148; // px
+    const gapX = 8;        // px
+    const gapY = 8;        // px
+
+    const cardPositions: Record<string, string> = {};
+
+    suits.forEach((suit, rowIndex) => {
+        values.forEach((value, colIndex) => {
+            const x = -(gapX + colIndex * (cardWidth + gapX));
+            const y = -(gapY + rowIndex * (cardHeight + gapY));
+            cardPositions[`${suit} ${value}`] = `${x}px ${y}px`;
+        });
+    });
+    return cardPositions;
+};

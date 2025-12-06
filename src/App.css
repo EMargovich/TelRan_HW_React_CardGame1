@@ -107,7 +107,20 @@
     gap: 20px; /* расстояние между картами */
     background: mediumseagreen;
     border-radius: 12px;
+    flex: 2;
 }
+
+.trash-section {
+    position: relative;
+    display: flex;
+    justify-content: center;   /* horizontal */
+    align-items: center;
+    flex: 1; /* 1 part */
+    background-color: mediumseagreen;
+    width: 100%;
+    height: 100%;
+}
+
 
 .point-counter {
     width: 40px;
@@ -148,3 +161,68 @@
     font-size: 16px;
     cursor: pointer;
 }
+
+.playing-card-pic {
+    width: 99px;    /* width of one card in sprite */
+    height: 149px;   /* height of one card in sprite */
+    background-image: url(assets/Atlasnye_playing_cards_deck.png);
+    background-size: auto;  /* or adjust to scale if needed */
+    /*background-position: 9px, 9px;*/
+}
+
+.playing-card-back-side {
+    width: 99px;    /* width of one card in sprite */
+    height: 149px;   /* height of one card in sprite */
+    background-image: url(assets/BackSide.png);
+    background-size: contain;   /* scale the image to fit inside the div */
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.vertical-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* full screen height */
+    width: 60%;
+}
+
+.top-section {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;   /* horizontal */
+    align-items: center;
+    flex: 1; /* 1 part */
+    background-color: mediumseagreen;
+}
+
+.middle-section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;   /* horizontal */
+    align-items: center;
+    flex: 2; /* 2 parts → half screen */
+    background-color: mediumseagreen;
+}
+
+.bottom-section {
+    display: flex;
+    justify-content: center;   /* horizontal */
+    align-items: center;
+    flex: 1; /* 1 part */
+    background-color: mediumseagreen;
+}
+
+.card-bar-card {
+    position: absolute;
+    width: 99px;    /* width of one card in sprite */
+    height: 149px;   /* height of one card in sprite */
+    background-image: url(assets/BackSide.png);
+    background-size: contain;   /* scale the image to fit inside the div */
+    background-repeat: no-repeat;
+}
+
+
+
