@@ -1,0 +1,150 @@
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: mediumseagreen;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 300px;
+}
+
+.input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.button {
+    padding: 10px 20px;
+    width: 90%;
+    border: none;
+    border-radius: 8px;
+    background: #4a8ef0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #3a7cd4;
+}
+
+.fullscreen-container {
+    width: 100vw;           /* 100% ширины окна */
+    height: 100vh;          /* 100% высоты окна */
+    display: flex;          /* flex для центрирования содержимого */
+    justify-content: center; /* горизонтальное центрирование */
+    align-items: center;     /* вертикальное центрирование */
+    background-color: mediumseagreen; /* цвет фона (по желанию) */
+    margin: 0;              /* обнуляем возможные отступы */
+    padding: 0;
+    box-sizing: border-box; /* чтобы padding не увеличивал размеры */
+}
+
+
+/* Область с картами и кнопкой */
+.card-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* расстояние между строкой карт и кнопкой */
+}
+
+/* Горизонтальная строка карт */
+.cards-row {
+    display: flex;
+    gap: 20px; /* расстояние между картами */
+}
+
+/* Стили для «игральных карт» */
+.playing-card {
+    width: 100px;
+    height: 150px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Стили для кнопки */
+.action-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4a8ef0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background-color: #3a7cd4;
+}
+
+/* Стиль для игрового поля» */
+
+.game-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 50%;
+    gap: 20px; /* расстояние между картами */
+    background: mediumseagreen;
+    border-radius: 12px;
+}
+
+.point-counter {
+    width: 40px;
+    text-align: center;      /* center all text inside */
+    font-family: Arial, sans-serif; /* set a font for all text */
+}
+
+.point-counter .points {
+    font-size: 40px;         /* make points larger */
+    font-weight: bold;
+    font-family: 'Courier New', monospace; /* custom font specifically for points */
+}
+
+.results-page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centered-container {
+    display: flex;
+    justify-content: center;   /* horizontal */
+    align-items: center;       /* vertical */
+    height: 100vh;             /* full screen height */
+}
+
+.result-content {
+    text-align: center;
+}
+
+.result-button {
+    margin-top: 2cm;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4a8ef0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
